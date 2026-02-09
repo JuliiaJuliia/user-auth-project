@@ -1,0 +1,21 @@
+'use strict';
+
+export async function up(queryInterface, Sequelize) {
+  await queryInterface.addColumn('Users', 'role', {
+    type: Sequelize.STRING,
+    allowNull: false,
+    defaultValue: 'user'
+  });
+
+  await queryInterface.addColumn('Users', 'mustChangePassword', {
+    type: Sequelize.BOOLEAN,
+    allowNull: false,
+    defaultValue: false
+  });
+}
+
+export async function down(queryInterface, Sequelize) {
+  await queryInterface.removeColumn('Users', 'role');
+  await queryInterface.removeColumn('Users', 'mustChangePassword');
+}
+
